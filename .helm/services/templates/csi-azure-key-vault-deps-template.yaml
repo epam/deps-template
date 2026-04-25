@@ -1,0 +1,106 @@
+{{- if .Values.vault_settings.azure_key_vault }}
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: {{ .Values.csi.csi_default_name }}
+spec:
+  provider: azure
+  secretObjects:
+  - data:
+    - key: app-secret-key
+      objectName: app-secret-key
+    - key: password
+      objectName: template-db-password
+    - key: user
+      objectName: template-db-user
+    - key: database-host
+      objectName: db-host
+    - key: database-db
+      objectName: template-db
+    - key: message-broker-driver
+      objectName: message-broker-driver
+    - key: message-broker-connection-string
+      objectName: message-broker-connection-string
+    - key: keycloak-certs-endpoint
+      objectName: keycloak-certs-endpoint
+    - key: aws-secret-access-key
+      objectName: aws-secret-access-key
+    - key: aws-region-name
+      objectName: aws-region-name
+    - key: aws-access-key-id
+      objectName: aws-access-key-id
+    - key: auto-markup-enabled
+      objectName: auto-markup-enabled
+    - key: template-matcher
+      objectName: template-matcher
+    - key: auth-enabled
+      objectName: auth-enabled  
+    secretName: {{ .Values.secrets.deps_template.secretName }}
+    type: Opaque
+  parameters:
+    keyvaultName: {{ .Values.azure_kv_settings.keyvaultName }}
+    tenantId: {{ .Values.azure_kv_settings.tenantId }}
+    vaultKubernetesMountPath: {{ .Values.csi.vaultKubernetesMountPath }}
+    usePodIdentity: "false"
+    useVMManagedIdentity: "true"
+    userAssignedIdentityID: {{ .Values.azure_kv_settings.userAssignedIdentityID }}
+    resourceGroup:  {{ .Values.azure_kv_settings.resourceGroup }}
+    subscriptionId: {{ .Values.azure_kv_settings.subscriptionId }}
+    objects: |
+      array:
+        - |
+          objectName: "aws-secret-access-key"
+          objectType: secret
+
+        - |
+          objectName: "aws-region-name"
+          objectType: secret
+
+        - |
+          objectName: "aws-access-key-id"
+          objectType: secret
+
+        - |
+          objectName: "auto-markup-enabled"
+          objectType: secret
+
+        - |
+          objectName: "template-matcher"
+          objectType: secret
+
+        - |
+          objectName: "auth-enabled"
+          objectType: secret
+
+        - |
+          objectName: "keycloak-certs-endpoint"
+          objectType: secret
+
+        - |
+          objectName: "app-secret-key"
+          objectType: secret
+
+        - |
+          objectName: "db-host"
+          objectType: secret
+
+        - |
+          objectName: "template-db"
+          objectType: secret
+
+        - |
+          objectName: "template-db-password"
+          objectType: secret
+
+        - |
+          objectName: "template-db-user"
+          objectType: secret
+
+        - |
+          objectName: "message-broker-connection-string"
+          objectType: secret
+
+        - |
+          objectName: "message-broker-driver"
+          objectType: secret
+{{- end }}

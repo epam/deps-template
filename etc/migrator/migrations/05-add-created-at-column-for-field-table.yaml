@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: add_created_at_column
+      author: Raman Salauyou
+      changes:
+        - addColumn:
+            tableName: field
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: timestamp
+                  defaultValueComputed: current_timestamp
+      rollback:
+        - dropColumn:
+            columnName: created_at
+            tableName: field

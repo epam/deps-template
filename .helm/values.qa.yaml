@@ -1,0 +1,43 @@
+template:
+  image:
+    path: "/deps-platform/deps-template"
+  resources: {}
+#    limits:
+#      cpu:
+#      memory:
+#    requests:
+#      cpu:
+#      memory:
+
+template_consumer:
+  image:
+    path: "/deps-platform/deps-template"
+  resources: {}
+
+migrator:
+  image:
+    path: "/deps-platform/deps-template-migrator"
+
+template_settings:
+  ENV: qa
+
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+  LOG_LEVEL: "INFO"
+
+  # Telemetry
+  INSTRUMENTATION_ENABLED: true
+
+migration_settings:
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+helm:
+  enabled: false
+
+csi:
+  vault_namespace: 'k8s-qa'
+  roleName: 'k8s-qa'
+  vaultKubernetesMountPath: 'kubernetes-qa'
+
+service_account:
+  serviceAccountName: 'deps-qa'

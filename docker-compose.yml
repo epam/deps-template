@@ -1,0 +1,15 @@
+version: "3.4"
+
+services:
+  template:
+    image: "template-dev"
+    container_name: deps-template
+
+  migrator:
+    image: "template-migrator"
+    container_name: deps-template-migrator
+
+  template-consumer:
+    image: "template-dev"
+    container_name: deps-template-consumer
+    command: python -m deps_template dispatch

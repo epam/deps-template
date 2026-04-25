@@ -1,0 +1,14 @@
+databaseChangeLog:
+- changeSet:
+    id: create_field_table
+    author: Valery Litskevich
+    changes:
+    - addColumn:
+        tableName: version
+        columns:
+        - column:
+            constraints:
+              nullable: false
+            name: original_files
+            type: JSONB
+            defaultValue: "[]"

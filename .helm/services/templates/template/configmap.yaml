@@ -1,0 +1,58 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: template-configmap
+  labels:
+    {{- include "deps-template.labels" . | nindent 4 }}
+data:
+  ENV: {{ .Values.template_settings.ENV }}
+  DATABASE_PORT: '{{ .Values.template_settings.DATABASE_PORT }}'
+  DATABASE_DIALECT: {{ .Values.template_settings.DATABASE_DIALECT }}
+  DATABASE_DRIVER: {{ .Values.template_settings.DATABASE_DRIVER }}
+  DATABASE_REQUIRE_SECURE_TRANSPORT: '{{ .Values.template_settings.DATABASE_REQUIRE_SECURE_TRANSPORT }}'
+  {{ if .Values.template_settings.DATABASE_REQUIRE_SECURE_TRANSPORT }}
+  DATABASE_SSLKEY: {{ .Values.template_settings.DATABASE_SSLKEY_PATH }}
+  DATABASE_SSLCERT: {{ .Values.template_settings.DATABASE_SSLCERT_PATH }}
+  DATABASE_SSLROOTCERT: {{ .Values.template_settings.DATABASE_SSLROOTCERT_PATH }}
+  {{ end }}
+
+  AUTH_VERIFY_SSL: '{{ .Values.template_settings.AUTH_VERIFY_SSL }}'
+  LOG_LEVEL: '{{ .Values.template_settings.LOG_LEVEL }}'
+  DOCUMENTATION_ENABLED: '{{ .Values.template_settings.DOCUMENTATION_ENABLED }}'
+
+  FILE_STORAGE_URL: '{{ .Values.template_settings.FILE_STORAGE_URL }}'
+  UNIFIER_URL: '{{ .Values.template_settings.UNIFIER_URL }}'
+  OMR_URL: '{{ .Values.template_settings.OMR_URL }}'
+  EXTRACTION_URL: '{{ .Values.template_settings.EXTRACTION_URL }}'
+
+  OCR_URL: '{{ .Values.template_settings.OCR_URL }}'
+  OCR_TIMEOUT: '{{ .Values.template_settings.OCR_TIMEOUT }}'
+
+  KAFKA_GROUP_ID: '{{ .Values.template_settings.KAFKA_GROUP_ID }}'
+  KAFKA_ENABLE_AUTO_COMMIT: '{{ .Values.template_settings.KAFKA_ENABLE_AUTO_COMMIT }}'
+  KAFKA_ENABLE_AUTO_OFFSET_STORE: '{{ .Values.template_settings.KAFKA_ENABLE_AUTO_OFFSET_STORE }}'
+  KAFKA_MAX_POLL_INTERVAL_MS: '{{ .Values.template_settings.KAFKA_MAX_POLL_INTERVAL_MS }}'
+
+  {{ if .Values.template_settings.RABBITMQ_TLS_ENABLED }}
+  RABBITMQ_TLS_HOST: '{{ .Values.template_settings.RABBITMQ_TLS_HOST }}'
+  RABBITMQ_TLS_PORT: '{{ .Values.template_settings.RABBITMQ_TLS_PORT }}'
+  RABBITMQ_TLS_USER: '{{ .Values.template_settings.RABBITMQ_TLS_USER }}'
+  RABBITMQ_TLS_VHOST: '{{ .Values.template_settings.RABBITMQ_TLS_VHOST }}'
+  RABBITMQ_TLS_SUBJECT: '{{ .Values.template_settings.RABBITMQ_TLS_SUBJECT }}'
+  RABBITMQ_TLS_CA_CERT: '{{ .Values.template_settings.RABBITMQ_TLS_CA_CERT }}'
+  RABBITMQ_TLS_CLIENT_CERT: '{{ .Values.template_settings.RABBITMQ_TLS_CLIENT_CERT }}'
+  RABBITMQ_TLS_CLIENT_KEY: '{{ .Values.template_settings.RABBITMQ_TLS_CLIENT_KEY }}'
+  {{ end }}
+
+  {{ if .Values.template_settings.KAFKA_SECURITY_ENABLED }}
+  KAFKA_SASL_MECHANISM: '{{ .Values.template_settings.KAFKA_SASL_MECHANISM }}'
+  KAFKA_SECURITY_PROTOCOL: '{{ .Values.template_settings.KAFKA_SECURITY_PROTOCOL }}'
+  {{ end }}
+  {{- if .Values.message_broker_asb_without_manage_permission.enabled | quote }}
+  ASB_SUBSCRIPTION_STRATEGY: '{{ .Values.template_settings.ASB_SUBSCRIPTION_STRATEGY }}'
+  {{- end }}
+
+  # Telemetry
+  INSTRUMENTATION_ENABLED: '{{ .Values.template_settings.INSTRUMENTATION_ENABLED }}'
+  SERVICE_NAME: '{{ .Values.template_settings.SERVICE_NAME }}'
+  EXPORTER_TYPE: '{{ .Values.template_settings.EXPORTER_TYPE }}'

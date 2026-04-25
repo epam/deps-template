@@ -1,0 +1,45 @@
+databaseChangeLog:
+- changeSet:
+    id: create_field_table
+    author: Siarhei Shveadko
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              primaryKey: true
+              primaryKeyName: field_id
+            name: id
+            type: VARCHAR
+        - column:
+            constraints:
+              nullable: false
+            name: name
+            type: VARCHAR(100)
+        - column:
+            constraints:
+              nullable: false
+            name: code
+            type: VARCHAR(100)
+        - column:
+            constraints:
+              nullable: false
+            name: required
+            type: BOOLEAN
+        - column:
+            constraints:
+              nullable: false
+            name: field_type
+            type: JSONB        
+        - column:
+            constraints:
+              nullable: false
+              foreignKeyName: template_id_fkey
+              references: template(id)
+              deleteCascade: true
+            name: template_id
+            type: VARCHAR
+        tableName: field
+    rollback:
+      - dropTable:
+          - tableName: field

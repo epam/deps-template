@@ -1,0 +1,76 @@
+version: "3.4"
+
+services:
+  template:
+    build:
+      context: .
+      dockerfile: ./etc/template/Dockerfile
+      target: develop
+      args:
+        REPOSITORY_URL: "${REPOSITORY_URL}"
+      cache_from:
+        - "template-dev:latest"
+    env_file:
+      - ./etc/template/env/.dev.env
+      - .env
+    networks:
+      - deps-network
+    ports:
+      - 8020:8000
+    volumes:
+      - ./src/deps_template:/app/deps_template
+      - ./src/tests:/app/tests
+      - ./src/poetry.lock:/app/poetry.lock
+      - ./src/pyproject.toml:/app/pyproject.toml
+      - ./vendors:/vendors
+      - ./src/setup.cfg:/app/setup.cfg
+    environment:
+      WDB_SOCKET_SERVER: wdb
+      WDB_NO_BROWSER_AUTO_OPEN: "True"
+    stdin_open: true
+    tty: true
+
+  template-consumer:
+    build:
+      context: .
+      dockerfile: ./etc/template/Dockerfile
+      target: develop
+      args:
+        REPOSITORY_URL: "${REPOSITORY_URL}"
+      cache_from:
+        - "template-dev:latest"
+    env_file:
+      - ./etc/template/env/.dev.env
+      - .env
+    networks:
+      - deps-network
+    volumes:
+      - ./src/deps_template:/app/deps_template
+      - ./src/tests:/app/tests
+      - ./src/poetry.lock:/app/poetry.lock
+      - ./src/pyproject.toml:/app/pyproject.toml
+      - ./vendors:/vendors
+      - ./src/setup.cfg:/app/setup.cfg
+    stdin_open: true
+    tty: true
+
+  migrator:
+    build:
+      context: .
+      dockerfile: ./etc/migrator/Dockerfile
+      args:
+        REPOSITORY_URL: "${REPOSITORY_URL}"
+      cache_from:
+        - "template-migrator:latest"
+    env_file: ./etc/migrator/env/.dev.env
+    networks:
+      - deps-network
+    volumes:
+      - ./etc/migrator/migrations:/app/migrations
+
+volumes:
+  postgres:
+
+networks:
+  deps-network:
+    external: true

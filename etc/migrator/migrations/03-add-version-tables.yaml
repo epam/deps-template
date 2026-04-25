@@ -1,0 +1,136 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_version_table
+      author: Raman Salauyou
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: template_id_version_id_pk
+                  name: template_id
+                  type: VARCHAR(100)
+              - column:
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: template_id_version_id_pk
+                    unique: true
+                    uniqueConstraintName: version_id_uk
+                  name: id
+                  type: VARCHAR(100)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(150)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: DATETIME
+            tableName: version
+
+  - changeSet:
+      id: add_version_template_id_fk
+      author: Raman Salauyou
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: template_id
+            baseTableName: version
+            constraintName: version_template_id_fk
+            onDelete: CASCADE
+            onUpdate: RESTRICT
+            referencedColumnNames: id
+            referencedTableName: template
+
+  - changeSet:
+      id: create_reference_page_table
+      author: Raman Salauyou
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: version_id_reference_page_id_pk
+                  name: version_id
+                  type: VARCHAR(100)
+              - column:
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: version_id_reference_page_id_pk
+                    unique: true
+                    uniqueConstraintName: reference_page_id_uk
+                  name: id
+                  type: VARCHAR(100)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: blob_name
+                  type: VARCHAR
+            tableName: reference_page
+
+  - changeSet:
+      id: add_reference_page_version_id_fk
+      author: Raman Salauyou
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: version_id
+            baseTableName: reference_page
+            constraintName: reference_page_version_id_fk
+            onDelete: CASCADE
+            onUpdate: RESTRICT
+            referencedColumnNames: id
+            referencedTableName: version
+
+  - changeSet:
+      id: create_markup_table
+      author: Raman Salauyou
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: markup_id_pk
+                  name: id
+                  type: SERIAL
+              - column:
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: reference_page_id_field_code_uk
+                  name: reference_page_id
+                  type: VARCHAR(100)
+              - column:
+                  constraints:
+                    nullable: false
+                    unique: true
+                    uniqueConstraintName: reference_page_id_field_code_uk
+                  name: code
+                  type: VARCHAR(150)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: type
+                  type: VARCHAR(150)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: coordinates
+                  type: JSONB
+            tableName: markup
+
+  - changeSet:
+      id: add_markup_reference_page_id_fk
+      author: Raman Salauyou
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: reference_page_id
+            baseTableName: markup
+            constraintName: markup_reference_page_id_fk
+            onDelete: CASCADE
+            onUpdate: RESTRICT
+            referencedColumnNames: id
+            referencedTableName: reference_page

@@ -1,0 +1,63 @@
+databaseChangeLog:
+- changeSet:
+    id: create_template_group_table
+    author: Dzmitry Orgish
+    changes:
+    - createTable:
+        columns:
+        - column:
+            constraints:
+              primaryKey: true
+              primaryKeyName: group_id
+            name: id
+            type: VARCHAR(100)
+        - column:
+            constraints:
+              nullable: false
+            name: tenant_id
+            type: VARCHAR(100)
+        - column:
+            constraints:
+              nullable: false
+            name: name
+            type: VARCHAR(150)
+        - column:
+            constraints:
+              nullable: false
+            name: order
+            type: BIGSERIAL
+        - column:
+            constraints:
+              nullable: false
+            name: is_default
+            type: BOOLEAN
+            defaultValue: false
+        tableName: group
+    rollback:
+      - dropTable:
+          - tableName: group
+
+- changeSet:
+    id: add_group_id_to_template
+    author: Dzmitry Orgish
+    changes:
+      - addColumn:
+          tableName: template
+          columns:
+            - column:
+                constraints:
+                  nullable: true
+                name: group_id
+                type: VARCHAR(100)
+                defaultValue: NULL
+      - addForeignKeyConstraint:
+          baseColumnNames: group_id
+          baseTableName: template
+          constraintName: template_group_id_fk
+          onDelete: SET NULL
+          referencedColumnNames: id
+          referencedTableName: group
+    rollback:
+      - dropColumn:
+          columnName: group_id
+          tableName: template

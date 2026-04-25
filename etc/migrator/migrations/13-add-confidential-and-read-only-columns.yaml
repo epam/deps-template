@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-confidential-and-read-only-column
+      author: Anton Navarka
+      changes:
+        - addColumn:
+            tableName: field
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: read_only
+                  type: BOOLEAN
+                  defaultValue: false
+        - addColumn:
+            tableName: field
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: confidential
+                  type: BOOLEAN
+                  defaultValue: false
+
+      rollback:
+        - dropColumn:
+            columnName: confidential
+            tableName: field
+        - dropColumn:
+            columnName: read_only
+            tableName: field

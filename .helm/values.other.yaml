@@ -1,0 +1,26 @@
+template:
+  image:
+    path: "/deps-platform/deps-template"
+  resources: {}
+
+template_consumer:
+  image:
+    path: "/deps-platform/deps-template"
+  resources: {}
+
+migrator:
+  image:
+    path: "/deps-platform/deps-template-migrator"
+
+template_settings:
+  ENV: other
+
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+  LOG_LEVEL: "INFO"
+
+migration_settings:
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+
+helm:
+  enabled: false

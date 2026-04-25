@@ -1,0 +1,32 @@
+{
+  "documentId": "3",
+  "elements": [
+    {
+      "id": "74500af52d9d4d2da62c263fea743120",
+      "page": 1,
+      "blobName": "627bbb656f784a5db35327fe325938f4.png",
+      "width": 2000,
+      "height": 2827,
+      "appliedTransformation": null,
+      "originalImageId": null
+    },
+    {
+      "id": "c4a5af52310c45e28df2d5ed6bcef781",
+      "page": 1,
+      "blobName": "babb88939bd6457c940fd57b664098ef.png",
+      "width": 2827,
+      "height": 2000,
+      "appliedTransformation": {
+        "name": "rotation, orientation",
+        "parameters": {
+          "args": [],
+          "kwargs": {
+            "angle": 0.0,
+            "orientation": null
+          }
+        }
+      },
+      "originalImageId": "74500af52d9d4d2da62c263fea743120"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: add_template_id_field_code_unique_constrain
+      author: Raman Salauyou
+      changes:
+        - addUniqueConstraint:
+            columnNames: template_id, code
+            constraintName: template_id_field_code_uc
+            tableName: field

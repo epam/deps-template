@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: add_description_and_created_at
+      author: Dzmitry Orgish
+      changes:
+        - addColumn:
+            tableName: template
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: created_at
+                  type: TIMESTAMP WITH TIMEZONE
+                  defaultValueComputed: current_timestamp
+
+              - column:
+                  constraints:
+                    nullable: true
+                  name: description
+                  type: VARCHAR(100)
+      rollback:
+        - dropColumn:
+            columnName: created_at
+            tableName: template
+        - dropColumn:
+            columnName: description
+            tableName: template

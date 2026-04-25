@@ -1,0 +1,15 @@
+
+databaseChangeLog:
+- changeSet:
+    id: change_name_limit
+    author: Dzmitry Orgish
+    changes:
+    - modifyDataType:
+        columnName: name
+        tableName: group
+        newDataType: VARCHAR(50)
+    rollback:
+    - modifyDataType:
+        columnName: name
+        tableName: group
+        newDataType: VARCHAR(150)

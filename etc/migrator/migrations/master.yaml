@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - include:
+      file: ./migrations/01-add-template-table.yaml
+  - include:
+      file: ./migrations/02-add-field-table.yaml
+  - include:
+      file: ./migrations/03-add-version-tables.yaml
+  - include:
+      file: ./migrations/04-add-original-files-column.yaml
+  - include:
+      file: ./migrations/05-add-created-at-column-for-field-table.yaml
+  - include:
+      file: ./migrations/06-add-template-id-field-code-unique-constraint-for-field-table.yaml
+  - include:
+      file: ./migrations/07-add-template-group-tables.yaml
+  - include:
+      file: ./migrations/08-change-group-name-limit.yaml
+  - include:
+      file: ./migrations/09-add-description-and-created-at-to-templates.yaml
+  - include:
+      file: ./migrations/10-add-version-description.yaml
+  - include:
+      file: ./migrations/11-saga-table.yaml
+  - include:
+      file: ./migrations/12-add-order-to-reference-page-table.yaml
+  - include:
+      file: ./migrations/13-add-confidential-and-read-only-columns.yaml

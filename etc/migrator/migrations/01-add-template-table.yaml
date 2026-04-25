@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: create_template_table
+      author: Raman Salauyou
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  constraints:
+                    primarykey: true
+                    primarykeyname: template_id_tenant_id_pk
+                  name: tenant_id
+                  type: VARCHAR(100)
+              - column:
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: template_id_tenant_id_pk
+                    unique: true
+                    uniqueConstraintName: template_id_uk
+                  name: id
+                  type: VARCHAR(100)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: name
+                  type: VARCHAR(150)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: engine
+                  type: VARCHAR(150)
+              - column:
+                  constraints:
+                    nullable: false
+                  name: language
+                  type: VARCHAR(150)
+            tableName: template

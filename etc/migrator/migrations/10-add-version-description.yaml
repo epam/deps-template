@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: add_description_for_template_version
+      author: Dzmitry Orgish
+      changes:
+        - addColumn:
+            tableName: version
+            columns:
+              - column:
+                  constraints:
+                    nullable: true
+                  name: description
+                  type: VARCHAR(100)
+      rollback:
+        - dropColumn:
+            columnName: description
+            tableName: version

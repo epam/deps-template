@@ -1,0 +1,24 @@
+{
+  "documentId": "2",
+  "elements": [
+    {
+      "id": "3218b4c284a74866bd4a7ebfd6510901",
+      "page": 1,
+      "blobName": "02fd514c28164a01ab21c2378f048cce/preview/3.png",
+      "width": 2550,
+      "height": 3301,
+      "appliedTransformation": {
+        "name": "rotation",
+        "parameters": {
+          "args": [
+
+          ],
+          "kwargs": {
+            "angle": 0.0
+          }
+        }
+      },
+      "originalImageId": "3a03be1025cb421ab2fdcccaef1dde0e"
+    }
+  ]
+}

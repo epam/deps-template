@@ -1,0 +1,388 @@
+secrets:
+  template_database:
+    secretName: template-database
+  keycloak_certs_endpoint:
+    secretName: keycloak-certs-endpoint
+  common_secret:
+    secretName: common-secret
+  rabbitmq_password:
+    secretName: rabbitmq-password
+  security_certs:
+    secretName: security-certs
+  database_ssl_secret:
+    secretName: database-ssl-secret
+  kafka_secrets:
+    secretName: kafka-secrets
+  deps_template:
+    secretName: deps-template
+  telemetry_secrets:
+    secretName: telemetry-secrets
+
+helm_logs_job:
+  serviceAccountName: gitlab-ci
+  image:
+    path: "/base/kubernetes-helm"
+    pullPolicy: IfNotPresent
+    tag: "0.1.1"
+  resources: {}
+
+registry: ""
+env: ""
+
+template:
+  replicaCount: 1
+  image:
+    path: "/deps-dev-x01/deps-template"
+    pullPolicy: IfNotPresent
+    tag: ""
+  imagePullSecrets: artifactory
+  service:
+    type: ClusterIP
+    port: 8000
+  resources: {}
+  #    limits:
+  #      cpu: 200m
+  #      memory: 800Mi
+  #    requests:
+  #      cpu: 100m
+  #      memory: 350Mi
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+template_consumer:
+  replicaCount: 1
+  image:
+    path: "/deps-dev-x01/deps-template"
+    pullPolicy: IfNotPresent
+    tag: ""
+  imagePullSecrets: artifactory
+  resources: {}
+  nodeSelector: {}
+  tolerations: []
+  affinity: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+
+certs_location:
+  certs_default_path: "/tmp/ssl"
+  database_sslcerts_path: "/home/dbcerts"
+
+template_settings:
+  ENV: dev
+
+  DATABASE_PORT: '5432'
+  DATABASE_DIALECT: postgresql
+  DATABASE_DRIVER: psycopg2
+  DATABASE_REQUIRE_SECURE_TRANSPORT: false
+  DATABASE_SSLKEY_PATH: "/home/dbcerts/tls.key"
+  DATABASE_SSLCERT_PATH: "/home/dbcerts/tls.crt"
+  DATABASE_SSLROOTCERT_PATH: "/home/dbcerts/root.crt"
+
+  AUTH_VERIFY_SSL: false
+
+  LOG_LEVEL: "INFO"
+  DOCUMENTATION_ENABLED: "true"
+
+  RABBITMQ_TLS_ENABLED: false
+
+  FILE_STORAGE_URL: "http://file-storage:8004"
+  UNIFIER_URL: "http://unifier:8000"
+  OMR_URL: "http://omr:8000"
+  EXTRACTION_URL: "http://extraction:8000"
+
+  OCR_URL: "http://ocr:8000"
+  OCR_TIMEOUT: 600
+
+  # Kafka
+  KAFKA_GROUP_ID: template
+  KAFKA_SECURITY_ENABLED: false
+  KAFKA_ENABLE_AUTO_COMMIT: false
+  KAFKA_ENABLE_AUTO_OFFSET_STORE: True
+  KAFKA_MAX_POLL_INTERVAL_MS: 300000
+  # Azure Service Bus
+  ASB_SUBSCRIPTION_STRATEGY: 'no_preparation'
+
+  # Telemetry
+  INSTRUMENTATION_ENABLED: false
+  SERVICE_NAME: deps-template
+  EXPORTER_TYPE: azure
+
+helm:
+  enabled: false
+
+message_broker_asb_without_manage_permission:
+  enabled: false
+
+csi:
+  csi_default_name: deps-template
+  vault_namespace: 'k8s-dev'
+  roleName: 'k8s-dev'
+  vaultKubernetesMountPath: 'kubernetes-dev'
+
+secrets_location:
+  secrets_default_path: "/mnt/secrets-store"
+
+service_account:
+  serviceAccountName: 'deps-develop'
+
+azure_kv_settings:
+  keyvaultName: ""
+  tenantId: ""
+  userAssignedIdentityID: ""
+  resourceGroup: ""
+  subscriptionId: ""
+
+vault_settings:
+  enabled: false
+  hashicorp_vault: false
+  azure_key_vault: false
+  gcp_secret_manager: false
+  aws_secret_manager: false
+  aws_secret_manager_region: ''
+
+template_consumer_vault_enabled:
+  env:
+  - name: AUTH_ENABLED
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: auth-enabled
+  - name: AUTH_CERTS_ENDPOINT
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: keycloak-certs-endpoint
+  - name: MESSAGING_DRIVER
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: message-broker-driver
+  - name: MESSAGE_BROKER_CONNECTION_STRING
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: message-broker-connection-string
+  - name: DATABASE_HOST
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: database-host
+  - name: DATABASE_DB
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: database-db
+  - name: DATABASE_USER
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: user
+  - name: DATABASE_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: password
+  - name: TEMPLATE_MATCHER
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: template-matcher
+  - name: AUTO_MARKUP_ENABLED
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: auto-markup-enabled
+  - name: AWS_ACCESS_KEY_ID
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: aws-access-key-id
+  - name: AWS_REGION_NAME
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: aws-region-name
+  - name: AWS_SECRET_ACCESS_KEY
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: aws-secret-access-key
+
+template_consumer_vault_disabled:
+  env:
+  - name: AUTH_ENABLED
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: auth-enabled
+  - name: AUTH_CERTS_ENDPOINT
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: keycloak-certs-endpoint
+  - name: MESSAGING_DRIVER
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: message-broker-driver
+  - name: MESSAGE_BROKER_CONNECTION_STRING
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: message-broker-connection-string
+  - name: DATABASE_HOST
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: database-host
+  - name: DATABASE_DB
+    valueFrom:
+      secretKeyRef:
+        name: template-database
+        key: database-db
+  - name: DATABASE_USER
+    valueFrom:
+      secretKeyRef:
+        name: template-database
+        key: user
+  - name: DATABASE_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: template-database
+        key: password
+  - name: TEMPLATE_MATCHER
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: template-matcher
+  - name: AUTO_MARKUP_ENABLED
+    valueFrom:
+      secretKeyRef:
+        name: feature-flags
+        key: auto-markup-enabled
+  - name: AWS_ACCESS_KEY_ID
+    valueFrom:
+      secretKeyRef:
+        name: aws-credentials
+        key: aws-access-key-id
+  - name: AWS_REGION_NAME
+    valueFrom:
+      secretKeyRef:
+        name: aws-credentials
+        key: aws-region-name
+  - name: AWS_SECRET_ACCESS_KEY
+    valueFrom:
+      secretKeyRef:
+        name: aws-credentials
+        key: aws-secret-access-key
+
+template_vault_enabled:
+  env:
+  - name: DATABASE_DB
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: database-db
+  - name: DATABASE_USER
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: user
+  - name: DATABASE_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: password
+  - name: AUTH_CERTS_ENDPOINT
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: keycloak-certs-endpoint
+  - name: DATABASE_HOST
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: database-host
+  - name: AUTH_ENABLED
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: auth-enabled
+  - name: MESSAGING_DRIVER
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: message-broker-driver
+  - name: MESSAGE_BROKER_CONNECTION_STRING
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: message-broker-connection-string
+  - name: TEMPLATE_MATCHER
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: template-matcher
+  - name: AUTO_MARKUP_ENABLED
+    valueFrom:
+      secretKeyRef:
+        name: deps-template
+        key: auto-markup-enabled
+
+template_vault_disabled:
+  env:
+  - name: DATABASE_DB
+    valueFrom:
+      secretKeyRef:
+        name: template-database
+        key: database-db
+  - name: DATABASE_USER
+    valueFrom:
+      secretKeyRef:
+        name: template-database
+        key: user
+  - name: DATABASE_PASSWORD
+    valueFrom:
+      secretKeyRef:
+        name: template-database
+        key: password
+  - name: AUTH_CERTS_ENDPOINT
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: keycloak-certs-endpoint
+  - name: DATABASE_HOST
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: database-host
+  - name: AUTH_ENABLED
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: auth-enabled
+  - name: MESSAGING_DRIVER
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: message-broker-driver
+  - name: MESSAGE_BROKER_CONNECTION_STRING
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: message-broker-connection-string
+  - name: TEMPLATE_MATCHER
+    valueFrom:
+      secretKeyRef:
+        name: common-secret
+        key: template-matcher
+  - name: AUTO_MARKUP_ENABLED
+    valueFrom:
+      secretKeyRef:
+        name: feature-flags
+        key: auto-markup-enabled

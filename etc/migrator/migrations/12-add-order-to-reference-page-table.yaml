@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-order-column
+      author: Raman Salauyou
+      changes:
+        - addColumn:
+            tableName: reference_page
+            columns:
+              - column:
+                  constraints:
+                    nullable: false
+                  name: order
+                  type: INTEGER
+                  defaultValueNumeric: 0
+
+      rollback:
+        - dropColumn:
+            columnName: order
+            tableName: reference_page

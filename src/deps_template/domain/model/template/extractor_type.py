@@ -1,0 +1,3 @@
+__all__ = ["TEMPLATE_EXTRACTOR_CODE"]
+
+TEMPLATE_EXTRACTOR_CODE: str = "template"
