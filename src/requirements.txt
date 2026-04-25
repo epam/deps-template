@@ -16,7 +16,7 @@ cffi==2.0.0
 charset-normalizer==3.4.4
 click==8.3.1
 confluent-kafka==2.6.1
-cryptography==46.0.3
+cryptography==46.0.7
 dependency-injector==4.48.3
 deps-asb==1.0.2
 deps-extracted-data==0.1.0
